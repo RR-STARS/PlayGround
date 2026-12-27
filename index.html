@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#080d14">
+  <title>The Night Gang — Neon City Stories</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="game-shell" aria-label="The Night Gang game">
+    <canvas id="game" width="1280" height="720" aria-label="The Night Gang playable game"></canvas>
+    <div class="vignette"></div>
+    <header class="hud-top">
+      <div class="brand"><span class="brand-mark">NG</span><span><b>THE NIGHT GANG</b><small>NEON CITY STORIES</small></span></div>
+      <div class="chapter"><span class="live-dot"></span><span id="chapter-label">CHAPTER 01 · THE SCORE</span></div>
+      <div class="wanted" aria-label="Police alert"><span class="wanted-label">HEAT</span><div class="stars" id="stars">◇ ◇ ◇ ◇ ◇</div></div>
+    </header>
+    <section class="mission-card" aria-live="polite">
+      <div class="mission-kicker"><span class="mission-icon">✦</span> CURRENT OBJECTIVE</div>
+      <h1 id="objective-title">A FRIENDLY HELLO</h1>
+      <p id="objective-copy">Talk to the bank manager. Jarvis has the room covered.</p>
+      <div class="mission-progress"><span id="progress-fill"></span></div>
+      <div class="mission-foot"><span id="mission-step">01 / 04</span><span>JOHNNY BARLESS</span></div>
+    </section>
+    <div class="location-pill"><span class="pin">⌖</span><span id="location-label">DOWNTOWN · CENTRAL TRUST</span></div>
+    <div class="interaction-prompt" id="prompt"></div>
+    <div class="toast" id="toast"></div>
+    <div class="dialogue" id="dialogue" aria-live="polite">
+      <div class="speaker" id="speaker">JARVIS NICKI</div><p id="dialogue-text"></p><button id="dialogue-next">CONTINUE <span>↵</span></button>
+    </div>
+    <div class="minimap-frame"><div class="map-label">NIGHT CITY <span>LIVE</span></div><canvas id="minimap" width="180" height="130"></canvas></div>
+    <div class="controls-hint" id="controls-hint"><span>W A S D</span> MOVE <i>·</i> <span>E</span> INTERACT <i>·</i> <span>F</span> DEFEND</div>
+    <div class="touch-ui" id="touch-ui">
+      <div class="stick-zone" id="stick-zone"><div class="stick-base"><div class="stick-knob" id="stick-knob"></div></div></div>
+      <div class="touch-actions"><button class="touch-btn alt" id="touch-fire"><span>✦</span><small>DEFEND</small></button><button class="touch-btn primary" id="touch-action"><span id="touch-action-icon">↗</span><small id="touch-action-label">ACTION</small></button></div>
+    </div>
+    <div class="overlay show" id="intro-overlay">
+      <div class="intro-card">
+        <div class="eyebrow"><span></span> A NEON CITY STORY <span></span></div>
+        <h1>THE NIGHT<br><em>GANG</em></h1>
+        <p class="intro-sub">Two friends. One city. No easy way home.</p>
+        <div class="cast"><div class="cast-item"><div class="portrait johnny">JB</div><div><b>JOHNNY BARLESS</b><small>The wheelman · You</small></div></div><div class="cast-item"><div class="portrait jarvis">JN</div><div><b>JARVIS NICKI</b><small>The one with a plan</small></div></div></div>
+        <div class="story-copy"><span class="story-tag">TONIGHT'S JOB</span><p>One last score at Central Trust. Jarvis talks, Johnny keeps watch. Then the whole city wakes up.</p></div>
+        <button class="start-button" id="start-button">BEGIN THE STORY <span>→</span></button>
+        <div class="intro-note">BEST PLAYED WITH SOUND ON <span>·</span> WASD / ARROWS TO MOVE</div>
+      </div>
+      <div class="overlay-art"><span class="art-sun"></span><span class="art-building a"></span><span class="art-building b"></span><span class="art-building c"></span><span class="art-car"></span><span class="art-caption">NIGHT CITY<br><small>AFTER DARK</small></span></div>
+    </div>
+    <div class="overlay hidden" id="pause-overlay"><div class="pause-card"><div class="eyebrow">TAKE A BREATH</div><h2>PAUSED</h2><p>The city can wait a minute.</p><button class="start-button" id="resume-button">BACK TO THE STREETS <span>→</span></button></div></div>
+    <div class="overlay hidden" id="ending-overlay"><div class="pause-card ending-card"><div class="eyebrow">CHAPTER COMPLETE</div><h2>HOME, FOR NOW.</h2><p>Johnny and Jarvis made it back to the mansion. Night City never forgets a thing.</p><div class="ending-stats" id="ending-stats"></div><button class="start-button" id="replay-button">PLAY AGAIN <span>↻</span></button></div></div>
+    <button class="pause-button" id="pause-button" aria-label="Pause game">Ⅱ</button>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
